@@ -39,8 +39,7 @@ and `read_1st.txt` still asks the user to reboot "so that the kernel driver is i
 Windows". On a machine upgraded from an earlier release the `.sys` therefore remains in
 `System32\drivers` and loads at every boot; upgrading the application does not remove it.
 
-A 2011 catalog shipped with one release names a different build of the same driver,
-SHA-1 `939cdf8313a202b247a80baaf2e67476e8a6e15e`, which was not analysed here.
+Additionally, an attacker could bring this driver into the environment to perform post-exploitation actions like dumping credentials from memory (BYOVD). This vulnerability provides additional access that full SYSTEM privileges do not grant. 
 
 ## The interface
 

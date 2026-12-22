@@ -96,7 +96,7 @@ the driver rather than what the IOCTL itself checks.
 ![Memory Integrity enforced on the test machine](evidence/2026-12-22-drhard64-memory-integrity-lsass.png)
 
 Memory Integrity was enforced on the test machine throughout, and was never disabled, configured
-around, or bypassed.
+around, or bypassed. Defender and Cloud Protection enabled (not shown in screenshot). This method is less likely to get detected since no process injection/tampering is occurring. 
 
 ## The unmap IOCTL does not work, and the mappings leak
 

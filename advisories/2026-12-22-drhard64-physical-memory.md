@@ -91,6 +91,32 @@ tooling. It does not grant write access, does not execute code, and does not rai
 privileges, so the CVSS privileges-required value reflects the administrator rights needed to load
 the driver rather than what the IOCTL itself checks.
 
+## Evidence
+
+![Memory Integrity enforced and the lsass result on DESKTOP-7J763HS](evidence/2026-12-22-drhard64-memory-integrity-lsass.png)
+
+The run behind the Impact section was made on `DESKTOP-7J763HS`, a physical Dell XPS 15 running
+Windows 11 Pro 26200.8457, not a lab guest, so the VirtualBox limitation that keeps VBS from
+starting in a VM does not apply here. Measured state on that machine at the time:
+
+```
+VBS_STATUS=2                        SecurityServicesRunning={2}
+RUNASPPL=2                          VulnerableDriverBlocklistEnable=1
+PPL  level=0x41  signer=Lsa         (enforced, not audit)
+```
+
+Both the Core isolation toggle and the running-state query agreed, which is worth stating because
+on 22H2 and later Windows Security will show LSA protection as on while lsass carries no protection
+level at all. Here the level was read back as `0x41`, so the value in the screenshot is backed by
+the enforcement state rather than by the checkbox alone.
+
+The claim this supports is the narrow one. Memory Integrity was not disabled, not configured
+around, and not bypassed. HVCI decides which kernel image may enter the kernel; it does not sit in
+the path of a section view mapped against `\Device\PhysicalMemory` by a driver that already loaded.
+The blocklist was enabled and simply did not contain this driver. Neither protection was defeated,
+and none of this is evidence that a SYSTEM token can open `lsass`, which was refused every access
+mask on the same machine.
+
 ## The unmap IOCTL does not work, and the mappings leak
 
 The driver has a second IOCTL, `0x8000200c`, whose handler walks a list of 40-byte bookkeeping nodes
@@ -149,6 +175,10 @@ notice will be updated rather than replaced.
 The driver binary is not distributed with this advisory and was not published anywhere, including
 sample-submission services. Testing was carried out in a lab on systems I control or had installed
 myself. No third-party system was accessed.
+
+The screenshot in Evidence is from my own test machine and is included so that the hardware-backed
+claim in Impact can be checked rather than taken on trust. It is the only binary asset in this
+repository.
 
 ## Credit
 
